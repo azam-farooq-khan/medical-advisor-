@@ -154,10 +154,16 @@ class MedicalAdvisorApp:
     def show_emergency_screen(self, message=None):
         frame = self._new_screen()
         self._heading(frame, "URGENT MEDICAL ATTENTION", 20)
-        explanation = message or (
-            "The selected item may describe a medical emergency. "
-            "Contact local emergency services immediately or go to the nearest emergency department."
-        )
+        if message in self.service.get_emergency_scenarios():
+            explanation = (
+                f"{message} can be a medical emergency. Contact local emergency "
+                "services immediately or go to the nearest emergency department."
+            )
+        else:
+            explanation = message or (
+                "The selected item may describe a medical emergency. "
+                "Contact local emergency services immediately or go to the nearest emergency department."
+            )
         tk.Label(
             frame, text=explanation, font=("Helvetica", 13),
             bg=self.BACKGROUND, wraplength=650, justify="center"
